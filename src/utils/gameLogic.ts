@@ -1,44 +1,116 @@
-import { WINNING_COMBOS } from "../constants";
-import type { Cell, Player, PlayerLimits, GameState, WinResult, LogEntry } from "../types";
+import { WINNING_COMBOS, CELL_COUNT } from "../constants";
+import type {
+  Cell, Player, PlayerLimits, GameState, WinResult, LogEntry,
+} from "../types";
+
+// ─── Viable Win Lines Check ───────────────────────────────────────────────────
 
 /**
- * Check if the board has a winner.
- * Returns { winner, line } or null.
+ * Checks if at least one winning line is still achievable (not fully blocked).
+ * A line is unwinnable if any cell in it is blocked.
  */
+export function hasViableWinLine(blockedCells: number[]): boolean {
+  return WINNING_COMBOS.some(
+    (combo) => !combo.some((cell) => blockedCells.includes(cell))
+  );
+}
+
+/**
+ * Returns which winning lines are still viable (no blocked cells in them).
+ */
+export function getViableWinLines(blockedCells: number[]): number[][] {
+  return WINNING_COMBOS.filter(
+    (combo) => !combo.some((cell) => blockedCells.includes(cell))
+  );
+}
+
+// ─── Winner Check ─────────────────────────────────────────────────────────────
+
 export function checkWinner(board: Cell[]): WinResult | null {
-  for (const [a, b, c] of WINNING_COMBOS) {
-    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-      return { winner: board[a] as Player, line: [a, b, c] };
+  for (const combo of WINNING_COMBOS) {
+    const [a, b, c, d] = combo;
+    if (board[a] && board[a] === board[b] && board[a] === board[c] && board[a] === board[d]) {
+      return { winner: board[a] as Player, line: combo };
     }
   }
   return null;
 }
 
-/**
- * Returns a clean initial game state.
- */
+// ─── Fresh State ──────────────────────────────────────────────────────────────
+
 export function freshState(): GameState {
   return {
-    board: Array(9).fill(null) as Cell[],
-    queues: { X: [], O: [] },
-    current: "X",
-    winner: null,
-    winLine: [],
-    log: [],
+    board:        Array(CELL_COUNT).fill(null) as Cell[],
+    blockedCells: [],
+    queues:       { X: [], O: [] },
+    current:      "X",
+    winner:       null,
+    winLine:      [],
+    log:          [],
+    moveCount:    0,
+    powerUsed:    { X: false, O: false },
   };
 }
 
+// ─── Vanish Index Selection ───────────────────────────────────────────────────
+
 /**
- * Apply a move immutably. Handles piece vanishing.
- * Returns new state, or null if the move is invalid.
+ * Picks which index in the queue to remove.
+ * randomVanish=true: 70% oldest (index 0), 30% a random element.
  */
+export function pickVanishIndex(queue: number[], randomVanish: boolean): number {
+  if (!randomVanish || Math.random() < 0.70) return 0; // oldest
+  return Math.floor(Math.random() * queue.length);
+}
+
+// ─── Shrinking Board ──────────────────────────────────────────────────────────
+
+/**
+ * After every 6 total moves, pick a random empty, unblocked cell to block.
+ * SMART BLOCKING: Only blocks cells that leave at least one viable winning line.
+ * Returns the newly blocked cell index, or null if none available/safe.
+ */
+export function pickCellToBlock(
+  board: Cell[],
+  blockedCells: number[],
+  moveCount: number,
+): number | null {
+  if (moveCount === 0 || moveCount % 6 !== 0) return null;
+  
+  // Get all empty, unblocked cells
+  const emptyCells = board
+    .map((v, i) => (v === null && !blockedCells.includes(i) ? i : -1))
+    .filter((i) => i >= 0);
+  if (!emptyCells.length) return null;
+  
+  // Filter to only cells that, if blocked, would still leave at least one viable winning line
+  const safeCandidates = emptyCells.filter((cellIdx) => {
+    const hypotheticalBlocked = [...blockedCells, cellIdx];
+    return hasViableWinLine(hypotheticalBlocked);
+  });
+  
+  // If no safe candidates, don't block anything (game would become unwinnable)
+  if (!safeCandidates.length) return null;
+  
+  return safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
+}
+
+// ─── Apply Move ───────────────────────────────────────────────────────────────
+
+export interface ApplyMoveResult extends GameState {
+  _vanished: number | null;
+  _newBlock: number | null;
+}
+
 export function applyMove(
   state: GameState,
   idx: number,
   limits: PlayerLimits,
-): (GameState & { _vanished?: number | null }) | null {
-  const { board, queues, current } = state;
-  if (board[idx] || state.winner) return null;
+  randomVanish: boolean,
+  shrinkingBoard: boolean,
+): ApplyMoveResult | null {
+  const { board, queues, current, blockedCells, moveCount } = state;
+  if (board[idx] !== null || state.winner || blockedCells.includes(idx)) return null;
 
   const nb: Cell[] = [...board];
   const q: number[] = [...queues[current]];
@@ -53,23 +125,72 @@ export function applyMove(
       queues: { ...queues, [current]: q },
       winner: result.winner,
       winLine: result.line,
+      moveCount: moveCount + 1,
+      _vanished: null,
+      _newBlock: null,
     };
   }
 
+  // Vanish logic
   let vanished: number | null = null;
   if (q.length >= limits[current]) {
-    vanished = q.shift()!;
+    const vanishIdx = pickVanishIndex(q, randomVanish);
+    vanished = q[vanishIdx];
+    q.splice(vanishIdx, 1);
     nb[vanished] = null;
   }
 
+  const newMoveCount = moveCount + 1;
   const next: Player = current === "X" ? "O" : "X";
+
+  // Shrinking board
+  let newBlock: number | null = null;
+  let newBlocked = [...blockedCells];
+  if (shrinkingBoard) {
+    newBlock = pickCellToBlock(nb, newBlocked, newMoveCount);
+    if (newBlock !== null) newBlocked = [...newBlocked, newBlock];
+  }
+
   return {
     board: nb,
+    blockedCells: newBlocked,
     queues: { ...queues, [current]: q },
     current: next,
     winner: null,
     winLine: [],
     log: [] as LogEntry[],
+    moveCount: newMoveCount,
+    powerUsed: { ...state.powerUsed },
     _vanished: vanished,
+    _newBlock: newBlock,
+  };
+}
+
+// ─── Power Move: Remove opponent piece ────────────────────────────────────────
+
+/**
+ * Remove an opponent's piece from the board (power move).
+ * Also removes it from that player's queue.
+ */
+export function applyPowerMove(
+  state: GameState,
+  targetIdx: number,
+): GameState | null {
+  const { board, queues, current } = state;
+  const opponent: Player = current === "X" ? "O" : "X";
+  if (board[targetIdx] !== opponent) return null;
+  if (state.powerUsed[current]) return null;
+
+  const nb: Cell[] = [...board];
+  nb[targetIdx] = null;
+  const newQueue = queues[opponent].filter((i) => i !== targetIdx);
+  const next: Player = current === "X" ? "O" : "X";
+
+  return {
+    ...state,
+    board: nb,
+    queues: { ...queues, [opponent]: newQueue },
+    current: next,
+    powerUsed: { ...state.powerUsed, [current]: true },
   };
 }

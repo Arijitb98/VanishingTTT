@@ -9,13 +9,13 @@ export const rootStyle: CSSProperties = {
   flexDirection: "column",
   alignItems: "stretch",
   justifyContent: "flex-start",
-  padding: "32px 20px",
+  padding: "24px 16px",
   boxSizing: "border-box",
 };
 
 export const titleStyle: CSSProperties = {
   color: "#e2d9f3",
-  fontSize: 44,
+  fontSize: 40,
   fontWeight: 900,
   letterSpacing: -2,
   margin: 0,
@@ -35,7 +35,7 @@ export const labelStyle: CSSProperties = {
   fontSize: 11,
   letterSpacing: "0.2em",
   textTransform: "uppercase",
-  marginBottom: 12,
+  marginBottom: 10,
 };
 
 export const backBtnStyle: CSSProperties = {
@@ -46,6 +46,7 @@ export const backBtnStyle: CSSProperties = {
   fontSize: 12,
   letterSpacing: "0.1em",
   opacity: 0.7,
+  flexShrink: 0,
 };
 
 export const primaryBtnStyle: CSSProperties = {

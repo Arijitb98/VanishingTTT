@@ -4,10 +4,6 @@ import { Settings } from "./components/screens/Settings";
 import { GameScreen } from "./components/screens/GameScreen";
 import type { Screen, OpponentMode, GameConfig } from "./types";
 
-/**
- * Root component. Manages the 3-screen navigation flow:
- *   opponent → settings → game
- */
 export default function App() {
   const [screen, setScreen] = useState<Screen>("opponent");
   const [vsComputer, setVsComputer] = useState<boolean>(false);
@@ -28,10 +24,7 @@ export default function App() {
     return (
       <Settings
         vsComputer={vsComputer}
-        onStart={(cfg: GameConfig) => {
-          setConfig(cfg);
-          setScreen("game");
-        }}
+        onStart={(cfg: GameConfig) => { setConfig(cfg); setScreen("game"); }}
         onBack={() => setScreen("opponent")}
       />
     );
@@ -41,9 +34,7 @@ export default function App() {
 
   return (
     <GameScreen
-      limits={config.limits}
-      vsComputer={config.vsComputer}
-      diff={config.diff}
+      config={config}
       onBack={() => setScreen("settings")}
     />
   );
