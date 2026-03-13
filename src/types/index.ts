@@ -7,6 +7,9 @@ export type Difficulty = "easy" | "medium" | "hard";
 export type Screen     = "opponent" | "settings" | "game";
 export type OpponentMode = "friend" | "computer";
 
+// Minimum number of winning lines that must remain viable
+export type MinWinLines = 1 | 2 | 3;
+
 // ─── Rule Twists ──────────────────────────────────────────────────────────────
 
 export interface RuleTwists {
@@ -29,6 +32,7 @@ export interface GameConfig {
   hiddenQueue: boolean;      // hide which piece will vanish next
   randomVanish: boolean;     // 30% chance a random piece vanishes instead of oldest
   twists:      RuleTwists;
+  minWinLines: MinWinLines;  // minimum number of viable win lines to keep (shrinking board)
 }
 
 // ─── Game State ───────────────────────────────────────────────────────────────

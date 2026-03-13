@@ -6,22 +6,33 @@ import type {
 // ─── Viable Win Lines Check ───────────────────────────────────────────────────
 
 /**
- * Checks if at least one winning line is still achievable (not fully blocked).
- * A line is unwinnable if any cell in it is blocked.
- */
-export function hasViableWinLine(blockedCells: number[]): boolean {
-  return WINNING_COMBOS.some(
-    (combo) => !combo.some((cell) => blockedCells.includes(cell))
-  );
-}
-
-/**
  * Returns which winning lines are still viable (no blocked cells in them).
  */
 export function getViableWinLines(blockedCells: number[]): number[][] {
   return WINNING_COMBOS.filter(
     (combo) => !combo.some((cell) => blockedCells.includes(cell))
   );
+}
+
+/** Counts how many winning lines are still viable. */
+export function countViableWinLines(blockedCells: number[]): number {
+  return getViableWinLines(blockedCells).length;
+}
+
+/**
+ * Checks if at least one winning line is still achievable (not fully blocked).
+ * A line is unwinnable if any cell in it is blocked.
+ * Kept for backwards-compat; equivalent to requiring >= 1 win line.
+ */
+export function hasViableWinLine(blockedCells: number[]): boolean {
+  return countViableWinLines(blockedCells) >= 1;
+}
+
+/**
+ * Checks if at least `minLines` winning lines are still achievable.
+ */
+export function hasMinWinLines(blockedCells: number[], minLines: number): boolean {
+  return countViableWinLines(blockedCells) >= minLines;
 }
 
 // ─── Winner Check ─────────────────────────────────────────────────────────────
@@ -74,25 +85,27 @@ export function pickCellToBlock(
   board: Cell[],
   blockedCells: number[],
   moveCount: number,
+  minLines: number = 1,
 ): number | null {
+  // Only consider blocking every 6 total moves
   if (moveCount === 0 || moveCount % 6 !== 0) return null;
-  
+
   // Get all empty, unblocked cells
   const emptyCells = board
     .map((v, i) => (v === null && !blockedCells.includes(i) ? i : -1))
     .filter((i) => i >= 0);
   if (!emptyCells.length) return null;
-  
-  // Filter to only cells that, if blocked, would still leave at least one viable winning line
-  const safeCandidates = emptyCells.filter((cellIdx) => {
-    const hypotheticalBlocked = [...blockedCells, cellIdx];
-    return hasViableWinLine(hypotheticalBlocked);
-  });
-  
-  // If no safe candidates, don't block anything (game would become unwinnable)
-  if (!safeCandidates.length) return null;
-  
-  return safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
+
+  // A cell is safe to block if, after blocking it, we still
+  // have at least `minLines` viable winning lines.
+  const candidates: number[] = [];
+  for (const cell of emptyCells) {
+    const newBlocked = [...blockedCells, cell];
+    if (hasMinWinLines(newBlocked, minLines)) candidates.push(cell);
+  }
+  if (!candidates.length) return null;
+
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 // ─── Apply Move ───────────────────────────────────────────────────────────────

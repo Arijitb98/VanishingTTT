@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PRESETS, DIFFICULTIES, TAG_STYLE, PLAYER_COLOR, DEFAULT_TWISTS } from "../../constants";
 import { rootStyle, labelStyle, backBtnStyle, primaryBtnStyle } from "../../constants/styles";
-import type { Player, Difficulty, GameConfig, PlayerLimits, RuleTwists } from "../../types";
+import type { Player, Difficulty, GameConfig, PlayerLimits, RuleTwists, MinWinLines } from "../../types";
 
 interface SettingsProps {
   vsComputer: boolean;
@@ -57,6 +57,7 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
   const [cx, setCx] = useState<number>(5);
   const [co, setCo] = useState<number>(5);
   const [diff, setDiff] = useState<Difficulty>("medium");
+  const [minWinLines, setMinWinLines] = useState<MinWinLines>(1);
 
   // New feature toggles
   const [hiddenQueue, setHiddenQueue] = useState(false);
@@ -215,8 +216,45 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
         onChange={setTwist("shrinkingBoard")}
       />
 
+      {/* Minimum win lines selector (only meaningful when shrinking board is on) */}
+      <div style={{ marginTop: 8, marginBottom: 4 }}>
+        <p style={{ ...labelStyle, marginBottom: 6 }}>Min win lines (shrink)</p>
+        <div style={{ display: "flex", gap: 6 }}>
+          {[1, 2, 3].map((v) => {
+            const active = minWinLines === v;
+            const disabled = !twists.shrinkingBoard;
+            return (
+              <button
+                key={v}
+                disabled={disabled}
+                onClick={() => !disabled && setMinWinLines(v as MinWinLines)}
+                style={{
+                  flex: 1,
+                  padding: "6px 0",
+                  borderRadius: 999,
+                  border: "1px solid",
+                  borderColor: active ? "rgba(245,158,11,0.8)" : "rgba(255,255,255,0.08)",
+                  background: disabled
+                    ? "rgba(31,41,55,0.5)"
+                    : active
+                      ? "rgba(245,158,11,0.18)"
+                      : "rgba(255,255,255,0.03)",
+                  color: disabled ? "#4b5563" : active ? "#fcd34d" : "#9ca3af",
+                  fontSize: 11,
+                  fontWeight: 700,
+                  cursor: disabled ? "default" : "pointer",
+                  transition: "all 0.15s",
+                }}
+              >
+                {v} line{v > 1 ? "s" : ""}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <button
-        onClick={() => onStart({ limits, diff, vsComputer, hiddenQueue, randomVanish, twists })}
+			onClick={() => onStart({ limits, diff, vsComputer, hiddenQueue, randomVanish, twists, minWinLines })}
         style={{ ...primaryBtnStyle, marginTop: 20 }}
         onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.02)")}
         onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}

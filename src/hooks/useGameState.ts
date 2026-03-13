@@ -1,12 +1,12 @@
 import { useState, useEffect, useRef } from "react";
-import { freshState, applyPowerMove, checkWinner, hasViableWinLine } from "../utils/gameLogic";
+import { freshState, applyPowerMove, checkWinner, hasMinWinLines, pickCellToBlock } from "../utils/gameLogic";
 import { getAiMoveByDiff, getAiPowerMove } from "../ai/minimax";
 import type {
   Player, Cell, GameState, LogEntry, GameConfig,
 } from "../types";
 
 const AI_PLAYER: Player = "O";
-const GHOST_TURN_CHANCE = 0.20; // 20% same player goes again
+const GHOST_TURN_CHANCE = 0.10; // 10% same player goes again
 
 export interface UseGameStateReturn {
   board:         Cell[];
@@ -32,7 +32,7 @@ export interface UseGameStateReturn {
 }
 
 export function useGameState(config: GameConfig): UseGameStateReturn {
-  const { limits, vsComputer, diff, randomVanish, twists } = config;
+  const { limits, vsComputer, diff, randomVanish, twists, minWinLines } = config;
   const { ghostTurn, powerMove: powerMoveEnabled, shrinkingBoard } = twists;
 
   const [state,    setState]    = useState<GameState>(freshState);
@@ -153,28 +153,18 @@ export function useGameState(config: GameConfig): UseGameStateReturn {
     let newBlock: number | null = null;
     const newMoveCount = s.moveCount + 1;
     let newBlocked = [...s.blockedCells];
-    if (shrinkingBoard && newMoveCount > 0 && newMoveCount % 6 === 0) {
-      const candidates = nb
-        .map((v, i) => (v === null && !newBlocked.includes(i) ? i : -1))
-        .filter((i) => i >= 0);
-      
-      // Filter to only cells that leave at least one viable winning line
-      const safeCandidates = candidates.filter((cellIdx) => {
-        const hypotheticalBlocked = [...newBlocked, cellIdx];
-        return hasViableWinLine(hypotheticalBlocked);
-      });
-      
-      if (safeCandidates.length) {
-        newBlock = safeCandidates[Math.floor(Math.random() * safeCandidates.length)];
+    if (shrinkingBoard) {
+      const picked = pickCellToBlock(nb, newBlocked, newMoveCount, minWinLines);
+      if (picked !== null) {
+        newBlock = picked;
         newBlocked = [...newBlocked, newBlock];
         setNewBlockCell(newBlock);
         setTimeout(() => setNewBlockCell(null), 1200);
       }
-      // If no safe candidates, skip blocking this turn to keep game winnable
     }
     
-    // Check for draw: no viable winning lines remain
-    if (!hasViableWinLine(newBlocked)) {
+    // Check for draw: not enough viable winning lines remain
+    if (!hasMinWinLines(newBlocked, minWinLines)) {
       setIsDraw(true);
     }
 
