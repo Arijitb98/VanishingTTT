@@ -32,7 +32,7 @@ export function GameBoard({
   const opponent: Player = current === "X" ? "O" : "X";
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, width: "100%", marginBottom: 10 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, width: "100%", maxWidth: "min(560px, 100%)", margin: "0 auto 10px" }}>
       {board.map((val, idx) => {
         const isBlocked = blockedCells.includes(idx);
         const isWin = winLine.includes(idx);
@@ -106,7 +106,7 @@ export function GameBoard({
               <span style={{
                 color,
                 fontWeight: 900,
-                fontSize: 32,
+                fontSize: "clamp(18px, 6vw, 32px)",
                 textShadow: isWin ? `0 0 16px ${color}` : "none",
                 animation: isPop ? "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards" : "none",
               }}>

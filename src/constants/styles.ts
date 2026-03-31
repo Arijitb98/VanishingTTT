@@ -9,12 +9,12 @@ export const rootStyle: CSSProperties = {
   flexDirection: "column",
   alignItems: "stretch",
   justifyContent: "flex-start",
-  padding: "24px 16px",
+  padding: "16px 12px",
   boxSizing: "border-box",
 };
 
 export const titleStyle: CSSProperties = {
-  color: "#e2d9f3",
+  color: "#d6eef0",
   fontSize: 40,
   fontWeight: 900,
   letterSpacing: -2,
@@ -23,7 +23,7 @@ export const titleStyle: CSSProperties = {
 };
 
 export const subtitleStyle: CSSProperties = {
-  color: "#7c5cbf",
+  color: "#6ba79b",
   fontSize: 11,
   letterSpacing: "0.4em",
   textTransform: "uppercase",
@@ -31,7 +31,7 @@ export const subtitleStyle: CSSProperties = {
 };
 
 export const labelStyle: CSSProperties = {
-  color: "#4b5563",
+  color: "#374151",
   fontSize: 11,
   letterSpacing: "0.2em",
   textTransform: "uppercase",
@@ -39,7 +39,7 @@ export const labelStyle: CSSProperties = {
 };
 
 export const backBtnStyle: CSSProperties = {
-  color: "#7c3aed",
+  color: "#0d6b63",
   background: "none",
   border: "none",
   cursor: "pointer",
@@ -57,10 +57,10 @@ export const primaryBtnStyle: CSSProperties = {
   fontSize: 13,
   letterSpacing: "0.15em",
   textTransform: "uppercase",
-  background: "linear-gradient(135deg, #7c3aed, #4f46e5)",
+  background: "linear-gradient(135deg, #0d6b63, #0b5a51)",
   color: "white",
   border: "none",
   cursor: "pointer",
-  boxShadow: "0 4px 30px rgba(124,58,237,0.5)",
+  boxShadow: "0 4px 30px rgba(13,107,99,0.45)",
   transition: "transform 0.15s",
 };

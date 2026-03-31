@@ -1,8 +1,10 @@
 #root {
   width: 100%;
+  max-width: 1100px;
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
   text-align: center;
 }
 
@@ -13,7 +15,7 @@
   transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0 0 2em #0d6b63aa);
 }
 .logo.react:hover {
   filter: drop-shadow(0 0 2em #61dafbaa);

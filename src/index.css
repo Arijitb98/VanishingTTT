@@ -3,33 +3,52 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  /* Theme tokens (dark is default) */
+  --color-scheme: light dark;
+  --text-color: rgba(255, 255, 255, 0.92);
+  --bg-color: #0f1112;
+  --surface: #0b0c0d;
+  --accent: #0d6b63; /* darker teal */
+  --accent-hover: #0b5a51;
+  --button-bg: #0b0c0d;
+  --focus-outline: -webkit-focus-ring-color;
+
+  color-scheme: var(--color-scheme);
+  color: var(--text-color);
+  background-color: var(--bg-color);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
 }
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--accent);
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: var(--accent-hover);
 }
 
 body {
   margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* Keep full-viewport height but allow children to stretch horizontally. */
   min-width: 320px;
   min-height: 100vh;
   height: 100vh;
+
+  /* Use column layout and let children stretch to full width so the app
+     doesn't collapse into a narrow vertical strip. */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+
+  /* Small top padding so content isn't glued to the top edge. */
+  padding-top: 1.5rem;
 }
 
 h1 {
@@ -44,12 +63,12 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: var(--button-bg);
   cursor: pointer;
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: var(--accent);
 }
 button:focus,
 button:focus-visible {
@@ -58,13 +77,11 @@ button:focus-visible {
 
 @media (prefers-color-scheme: light) {
   :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+    --text-color: #213547;
+    --bg-color: #ffffff;
+    --surface: #f7f9fa;
+    --accent: #14a37f;
+    --accent-hover: #0f8f6b;
+    --button-bg: #f9f9f9;
   }
 }
