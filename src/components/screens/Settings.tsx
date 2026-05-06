@@ -274,7 +274,7 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
 
       <button
         onClick={() => onStart({ limits, diff, vsComputer, hiddenQueue, randomVanish, twists, minWinLines })}
-        style={{ ...primaryBtnStyle, marginTop: 8 }}
+        style={{ ...primaryBtnStyle, flex: "none", width: "100%", marginTop: 16 }}
         onMouseEnter={(e) => { e.currentTarget.style.transform = "scale(1.02)"; e.currentTarget.style.boxShadow = "0 6px 28px rgba(99,102,241,0.5)"; }}
         onMouseLeave={(e) => { e.currentTarget.style.transform = "scale(1)"; e.currentTarget.style.boxShadow = "0 4px 20px rgba(99,102,241,0.35)"; }}
       >

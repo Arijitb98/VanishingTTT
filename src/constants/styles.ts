@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 
 export const rootStyle: CSSProperties = {
   width: "100%",
+  maxWidth: 480,
   minHeight: "100vh",
   background: "linear-gradient(160deg, #0d1117 0%, #131720 60%, #0d1117 100%)",
   fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
@@ -9,8 +10,9 @@ export const rootStyle: CSSProperties = {
   flexDirection: "column",
   alignItems: "stretch",
   justifyContent: "flex-start",
-  padding: "20px 16px",
+  padding: "20px 16px 32px",
   boxSizing: "border-box",
+  margin: "0 auto",
 };
 
 export const titleStyle: CSSProperties = {
