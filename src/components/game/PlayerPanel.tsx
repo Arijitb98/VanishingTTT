@@ -33,20 +33,20 @@ export function PlayerPanel({
     <div style={{
       flex: 1,
       padding: "10px 12px",
-      borderRadius: 16,
+      borderRadius: 14,
       textAlign: "center",
-      background: isActive ? PLAYER_BG[player] : "rgba(255,255,255,0.03)",
-      border: `1.5px solid ${isActive ? PLAYER_BORDER[player] : "rgba(255,255,255,0.05)"}`,
-      transform: isActive ? "scale(1.03)" : "scale(0.96)",
-      opacity: isActive ? 1 : 0.5,
+      background: isActive ? PLAYER_BG[player] : "rgba(255,255,255,0.02)",
+      border: `1.5px solid ${isActive ? PLAYER_BORDER[player] : "rgba(255,255,255,0.06)"}`,
+      transform: isActive ? "scale(1.03)" : "scale(0.97)",
+      opacity: isActive ? 1 : 0.55,
       transition: "all 0.25s",
     }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 5, justifyContent: "center" }}>
-        <span style={{ color: PLAYER_COLOR[player], fontWeight: 900, fontSize: 20 }}>{player}</span>
-        <span style={{ color: "#374151", fontSize: 11 }}>×{score}</span>
+        <span style={{ color: PLAYER_COLOR[player], fontWeight: 800, fontSize: 20 }}>{player}</span>
+        <span style={{ color: "#475569", fontSize: 11, fontWeight: 600 }}>×{score}</span>
       </div>
 
-      <p style={{ color: isActive ? PLAYER_COLOR[player] : "#4b5563", fontSize: 10, margin: "3px 0", fontWeight: 600 }}>
+      <p style={{ color: isActive ? PLAYER_COLOR[player] : "#64748b", fontSize: 11, margin: "3px 0", fontWeight: 600 }}>
         {label}{isAI && isActive && aiThinking && " 🤔"}
       </p>
 
@@ -69,7 +69,7 @@ export function PlayerPanel({
 
       {/* Vanish warning or hidden label */}
       <p style={{
-        color: aboutToVanish && isActive ? "#f97316" : hiddenQueue && isActive ? "#6b7280" : "#374151",
+        color: aboutToVanish && isActive ? "#fb923c" : hiddenQueue && isActive ? "#64748b" : "#334155",
         fontSize: 9,
         marginTop: 4,
         animation: aboutToVanish && isActive ? "warn 1.2s infinite" : "none",

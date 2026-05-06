@@ -55,10 +55,10 @@ export function GameBoard({
         const clickable = isNormalClickable || isPowerTarget;
 
         let bg = "rgba(255,255,255,0.04)";
-        if (isBlocked) bg = "rgba(255,255,255,0.01)";
-        if (isWin) bg = `rgba(${rgbWin},0.12)`;
+        if (isBlocked) bg = "rgba(255,255,255,0.015)";
+        if (isWin) bg = `rgba(${rgbWin},0.14)`;
         if (isNewBlock) bg = "rgba(239,68,68,0.15)";
-        if (isPowerTarget) bg = "rgba(251,113,133,0.12)";
+        if (isPowerTarget) bg = "rgba(244,114,182,0.12)";
 
         return (
           <div

@@ -51,23 +51,23 @@ export function GameScreen({ config, onBack }: GameScreenProps) {
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
         <button onClick={onBack} style={backBtnStyle}>← Settings</button>
         <div style={{ flex: 1, textAlign: "center" }}>
-          <h1 style={{ color: "#e2d9f3", fontSize: 18, fontWeight: 900, letterSpacing: -1, margin: 0 }}>
+          <h1 style={{ color: "#f1f5f9", fontSize: 17, fontWeight: 800, letterSpacing: -0.5, margin: 0 }}>
             VANISHING TTT
           </h1>
           {/* Active twist badges */}
           <div style={{ display: "flex", gap: 4, justifyContent: "center", marginTop: 4, flexWrap: "wrap" }}>
             {vsComputer && (
               <span style={{
-                fontSize: 9, padding: "1px 7px", borderRadius: 20,
-                background: "rgba(124,58,237,0.15)", border: "1px solid rgba(124,58,237,0.4)", color: "#a5b4fc"
+                fontSize: 9, padding: "2px 8px", borderRadius: 20,
+                background: "rgba(99,102,241,0.18)", border: "1px solid rgba(99,102,241,0.4)", color: "#a5b4fc", fontWeight: 700
               }}>
                 {diff.toUpperCase()} AI
               </span>
             )}
             {activeTwists.map((t) => (
               <span key={t} style={{
-                fontSize: 9, padding: "1px 7px", borderRadius: 20,
-                background: "rgba(245,158,11,0.12)", border: "1px solid rgba(245,158,11,0.35)", color: "#fcd34d"
+                fontSize: 9, padding: "2px 8px", borderRadius: 20,
+                background: "rgba(251,146,60,0.15)", border: "1px solid rgba(251,146,60,0.35)", color: "#fdba74", fontWeight: 700
               }}>
                 {t}
               </span>
@@ -75,9 +75,9 @@ export function GameScreen({ config, onBack }: GameScreenProps) {
           </div>
         </div>
         {/* Score */}
-        <div style={{ textAlign: "right", fontSize: 11 }}>
+        <div style={{ textAlign: "right", fontSize: 12 }}>
           <span style={{ color: PLAYER_COLOR["X"], fontWeight: 700 }}>{score.X}</span>
-          <span style={{ color: "#374151" }}> – </span>
+          <span style={{ color: "#475569" }}> – </span>
           <span style={{ color: PLAYER_COLOR["O"], fontWeight: 700 }}>{score.O}</span>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function GameScreen({ config, onBack }: GameScreenProps) {
       />
 
       {/* Legend row */}
-      <div style={{ display: "flex", gap: 12, alignItems: "center", fontSize: 9, color: "#374151", marginBottom: 8, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 12, alignItems: "center", fontSize: 10, color: "#64748b", marginBottom: 8, flexWrap: "wrap" }}>
         {!hiddenQueue && (
           <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#f97316" }} />
@@ -161,10 +161,10 @@ export function GameScreen({ config, onBack }: GameScreenProps) {
       <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
         <button onClick={rematch} style={primaryBtnStyle}>Rematch</button>
         <button onClick={resetAll} style={{
-          padding: "12px 20px", borderRadius: 50, fontWeight: 700, fontSize: 11,
-          letterSpacing: "0.1em", textTransform: "uppercase",
-          background: "rgba(255,255,255,0.05)", color: "#9ca3af",
-          border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer",
+          padding: "12px 20px", borderRadius: 12, fontWeight: 700, fontSize: 11,
+          letterSpacing: "0.08em", textTransform: "uppercase",
+          background: "rgba(255,255,255,0.04)", color: "#94a3b8",
+          border: "1px solid rgba(255,255,255,0.09)", cursor: "pointer",
         }}>
           Reset Score
         </button>

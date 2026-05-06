@@ -23,17 +23,17 @@ export const WINNING_COMBOS: number[][] = (() => {
 
 // ─── Player Styling ───────────────────────────────────────────────────────────
 
-export const PLAYER_COLOR: Record<Player, string> = { X: "#67e8f9", O: "#fb7185" };
-export const PLAYER_BG: Record<Player, string> = { X: "rgba(34,211,238,0.08)", O: "rgba(251,113,133,0.08)" };
-export const PLAYER_BORDER: Record<Player, string> = { X: "rgba(34,211,238,0.4)", O: "rgba(251,113,133,0.4)" };
+export const PLAYER_COLOR: Record<Player, string> = { X: "#38bdf8", O: "#f472b6" };
+export const PLAYER_BG: Record<Player, string> = { X: "rgba(56,189,248,0.1)", O: "rgba(244,114,182,0.1)" };
+export const PLAYER_BORDER: Record<Player, string> = { X: "rgba(56,189,248,0.4)", O: "rgba(244,114,182,0.4)" };
 
 // ─── Tag Styling ──────────────────────────────────────────────────────────────
 
 export const TAG_STYLE: Record<TagLabel, TagStyle> = {
-  Balanced: { bg: "rgba(99,102,241,0.15)", border: "rgba(99,102,241,0.5)", color: "#a5b4fc" },
-  Chaotic: { bg: "rgba(239,68,68,0.15)", border: "rgba(239,68,68,0.5)", color: "#fca5a5" },
-  Handicap: { bg: "rgba(245,158,11,0.15)", border: "rgba(245,158,11,0.5)", color: "#fcd34d" },
-  Advanced: { bg: "rgba(16,185,129,0.15)", border: "rgba(16,185,129,0.5)", color: "#6ee7b7" },
+  Balanced: { bg: "rgba(99,102,241,0.15)", border: "rgba(99,102,241,0.45)", color: "#a5b4fc" },
+  Chaotic:  { bg: "rgba(239,68,68,0.15)",  border: "rgba(239,68,68,0.45)",  color: "#fca5a5" },
+  Handicap: { bg: "rgba(251,146,60,0.15)", border: "rgba(251,146,60,0.45)", color: "#fdba74" },
+  Advanced: { bg: "rgba(52,211,153,0.15)", border: "rgba(52,211,153,0.45)", color: "#6ee7b7" },
 };
 
 // ─── Game Mode Presets ────────────────────────────────────────────────────────

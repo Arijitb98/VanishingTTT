@@ -1,16 +1,16 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
   /* Theme tokens (dark is default) */
-  --color-scheme: light dark;
-  --text-color: rgba(255, 255, 255, 0.92);
-  --bg-color: #0f1112;
-  --surface: #0b0c0d;
-  --accent: #0d6b63; /* darker teal */
-  --accent-hover: #0b5a51;
-  --button-bg: #0b0c0d;
+  --color-scheme: dark;
+  --text-color: #f1f5f9;
+  --bg-color: #0d1117;
+  --surface: #161b22;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --button-bg: #1e2432;
   --focus-outline: -webkit-focus-ring-color;
 
   color-scheme: var(--color-scheme);
@@ -75,13 +75,4 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --text-color: #213547;
-    --bg-color: #ffffff;
-    --surface: #f7f9fa;
-    --accent: #14a37f;
-    --accent-hover: #0f8f6b;
-    --button-bg: #f9f9f9;
-  }
-}
+

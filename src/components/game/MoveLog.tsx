@@ -20,7 +20,7 @@ export function MoveLog({ log, vsComputer }: MoveLogProps) {
       {log.map((h, i) => {
         const pLabel = vsComputer ? (h.player === "X" ? "You" : "AI") : h.player;
         return (
-          <p key={i} style={{ color: "#374151", fontSize: 10, lineHeight: 1.8, margin: 0 }}>
+          <p key={i} style={{ color: "#64748b", fontSize: 10, lineHeight: 1.8, margin: 0 }}>
             <span style={{ color: PLAYER_COLOR[h.player] }}>{pLabel}</span>
             {h.powered
               ? <span style={{ color: "#fb7185" }}> ⚡ removed piece at {h.placed}</span>

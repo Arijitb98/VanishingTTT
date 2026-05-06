@@ -3,64 +3,67 @@ import type { CSSProperties } from "react";
 export const rootStyle: CSSProperties = {
   width: "100%",
   minHeight: "100vh",
-  background: "radial-gradient(ellipse at 30% 20%, #1a1040 0%, #0d0d1a 60%, #000 100%)",
-  fontFamily: "Georgia, serif",
+  background: "linear-gradient(160deg, #0d1117 0%, #131720 60%, #0d1117 100%)",
+  fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
   display: "flex",
   flexDirection: "column",
   alignItems: "stretch",
   justifyContent: "flex-start",
-  padding: "16px 12px",
+  padding: "20px 16px",
   boxSizing: "border-box",
 };
 
 export const titleStyle: CSSProperties = {
-  color: "#d6eef0",
-  fontSize: 40,
-  fontWeight: 900,
-  letterSpacing: -2,
+  color: "#f1f5f9",
+  fontSize: 38,
+  fontWeight: 800,
+  letterSpacing: -1,
   margin: 0,
-  textShadow: "0 0 40px #7c3aed88",
+  textShadow: "0 0 40px rgba(99,102,241,0.5)",
 };
 
 export const subtitleStyle: CSSProperties = {
-  color: "#6ba79b",
+  color: "#6366f1",
   fontSize: 11,
-  letterSpacing: "0.4em",
+  letterSpacing: "0.35em",
   textTransform: "uppercase",
   marginTop: 4,
+  fontWeight: 600,
 };
 
 export const labelStyle: CSSProperties = {
-  color: "#374151",
-  fontSize: 11,
-  letterSpacing: "0.2em",
+  color: "#64748b",
+  fontSize: 10,
+  letterSpacing: "0.18em",
   textTransform: "uppercase",
+  fontWeight: 700,
   marginBottom: 10,
 };
 
 export const backBtnStyle: CSSProperties = {
-  color: "#0d6b63",
-  background: "none",
-  border: "none",
+  color: "#94a3b8",
+  background: "rgba(255,255,255,0.05)",
+  border: "1px solid rgba(255,255,255,0.08)",
+  borderRadius: 8,
   cursor: "pointer",
   fontSize: 12,
-  letterSpacing: "0.1em",
-  opacity: 0.7,
+  padding: "6px 12px",
+  fontWeight: 600,
   flexShrink: 0,
 };
 
 export const primaryBtnStyle: CSSProperties = {
   flex: 1,
   padding: "14px 24px",
-  borderRadius: 50,
-  fontWeight: 900,
+  borderRadius: 12,
+  fontWeight: 700,
   fontSize: 13,
-  letterSpacing: "0.15em",
+  letterSpacing: "0.08em",
   textTransform: "uppercase",
-  background: "linear-gradient(135deg, #0d6b63, #0b5a51)",
+  background: "linear-gradient(135deg, #6366f1, #4f46e5)",
   color: "white",
   border: "none",
   cursor: "pointer",
-  boxShadow: "0 4px 30px rgba(13,107,99,0.45)",
-  transition: "transform 0.15s",
+  boxShadow: "0 4px 20px rgba(99,102,241,0.35)",
+  transition: "transform 0.15s, box-shadow 0.15s",
 };
