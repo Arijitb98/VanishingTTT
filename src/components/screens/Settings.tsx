@@ -100,8 +100,7 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
                 border: `1.5px solid ${diff === d.id ? "rgba(99,102,241,0.6)" : "rgba(255,255,255,0.08)"}`,
                 transition: "all 0.2s",
               }}>
-                <div style={{ fontSize: 18 }}>{d.emoji}</div>
-                <div style={{ color: diff === d.id ? "#c7d2fe" : "#64748b", fontWeight: 700, fontSize: 12, marginTop: 4 }}>{d.label}</div>
+                <div style={{ color: diff === d.id ? "#c7d2fe" : "#64748b", fontWeight: 700, fontSize: 12 }}>{d.label}</div>
               </button>
             ))}
           </div>
@@ -119,7 +118,7 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
               <button key={p.id} onClick={() => setSel(p.id)} style={{
                 textAlign: "left", padding: "12px 14px", borderRadius: 12, cursor: "pointer",
                 background: active ? "rgba(99,102,241,0.15)" : "rgba(255,255,255,0.03)",
-                border: `1.5px solid ${active ? "rgba(99,102,241,0.55)" : "rgba(255,255,255,0.07)"}`,
+                border: `1.5px solid ${active ? "rgba(38, 39, 90, 0.55)" : "rgba(255,255,255,0.07)"}`,
                 transition: "all 0.2s",
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 5 }}>
@@ -209,15 +208,15 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
         }}>
           <p style={{ ...labelStyle, marginBottom: 12 }}>Chaos Modifiers</p>
           <ToggleRow
-            label="🎲 Random Vanish"
+            label="Random Vanish"
             desc="30% chance a random piece vanishes instead of the oldest"
             value={randomVanish}
             onChange={setRandomVanish}
             accent="#f97316"
           />
           <ToggleRow
-            label="👁 Hidden Queue"
-            desc="Can't see which piece vanishes next — plan blind"
+            label="Hidden Queue"
+            desc="You won't know which piece will vanish next"
             value={hiddenQueue}
             onChange={setHiddenQueue}
             accent="#38bdf8"
@@ -225,19 +224,19 @@ export function Settings({ vsComputer, onStart, onBack }: SettingsProps) {
 
           <p style={{ ...labelStyle, marginTop: 14, marginBottom: 12 }}>Rule Twists</p>
           <ToggleRow
-            label="👻 Ghost Turn"
+            label="Ghost Turn"
             desc="20% chance a player gets to move twice in a row"
             value={twists.ghostTurn}
             onChange={setTwist("ghostTurn")}
           />
           <ToggleRow
-            label="⚡ Power Move"
+            label="Power Move"
             desc="Each player gets one chance to remove any opponent piece"
             value={twists.powerMove}
             onChange={setTwist("powerMove")}
           />
           <ToggleRow
-            label="🔒 Shrinking Board"
+            label="Shrinking Board"
             desc="Every 6 moves, a random empty cell becomes permanently blocked"
             value={twists.shrinkingBoard}
             onChange={setTwist("shrinkingBoard")}

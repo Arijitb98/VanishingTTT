@@ -19,7 +19,7 @@ export function OpponentSelect({ onSelect }: OpponentSelectProps) {
         <h1 style={titleStyle}>VANISHING</h1>
         <p style={subtitleStyle}>TIC · TAC · TOE</p>
         <p style={{ color: "#334155", fontSize: 12, marginTop: 16, letterSpacing: "0.05em" }}>
-          Pieces disappear — strategy evolves
+          Pieces vanish. Plan ahead.
         </p>
       </div>
 

@@ -30,10 +30,10 @@ export function MoveLog({ log, vsComputer }: MoveLogProps) {
               <span style={{ color: "#f97316" }}> · {h.ghost ? "random" : "oldest"} piece {h.vanished} vanished</span>
             )}
             {h.blocked !== null && (
-              <span style={{ color: "#ef4444" }}> · cell {h.blocked + 1} blocked 🔒</span>
+              <span style={{ color: "#ef4444" }}> · cell {h.blocked + 1} blocked</span>
             )}
             {h.ghost && !h.powered && (
-              <span style={{ color: "#fcd34d" }}> · 👻 ghost turn!</span>
+              <span style={{ color: "#fcd34d" }}> · ghost turn</span>
             )}
           </p>
         );

@@ -20,8 +20,8 @@ export function GameStatus({
 
   const winnerLabel = winner
     ? vsComputer
-      ? (winner === "X" ? "You win! 🎉" : "AI wins! 🤖")
-      : `${winner} wins! 🎉`
+      ? (winner === "X" ? "You win!" : "AI wins!")
+      : `${winner} wins!`
     : "";
 
   return (
@@ -31,7 +31,7 @@ export function GameStatus({
           color: "#fcd34d", fontWeight: 900, fontSize: 24,
           textShadow: "0 0 24px #fcd34d", animation: "popIn 0.3s ease", margin: 0
         }}>
-          Draw! 🤝
+          Draw!
         </p>
       ) : winner ? (
         <p style={{
@@ -42,14 +42,14 @@ export function GameStatus({
         </p>
       ) : powerModeActive ? (
         <p style={{ color: "#fb7185", fontSize: 13, animation: "warn 1s infinite" }}>
-          ⚡ Click an opponent piece to remove it
+          Click an opponent piece to remove it
         </p>
       ) : ghostJustFired ? (
         <p style={{ color: "#fcd34d", fontSize: 13, animation: "popIn 0.3s ease" }}>
-          👻 Ghost turn! {vsComputer ? (current === "X" ? "You go" : "AI goes") : `${current} goes`} again
+          Ghost turn! {vsComputer ? (current === "X" ? "You go" : "AI goes") : `${current} goes`} again
         </p>
       ) : aiThinking ? (
-        <p style={{ color: "#a78bfa", fontSize: 13, animation: "thinking 0.6s infinite" }}>🤖 AI is thinking...</p>
+        <p style={{ color: "#a78bfa", fontSize: 13, animation: "thinking 0.6s infinite" }}>AI is thinking...</p>
       ) : (
         <p style={{ color: "#6b7280", fontSize: 13 }}>
           <span style={{ color: PLAYER_COLOR[current], fontWeight: 700 }}>{turnLabel}</span> turn

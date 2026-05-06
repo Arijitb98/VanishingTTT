@@ -27,7 +27,7 @@ export function PlayerPanel({
 }: PlayerPanelProps) {
   const maxPieces = limit - 1;
   const aboutToVanish = !hiddenQueue && queue.length === maxPieces;
-  const label = vsComputer ? (player === "X" ? "You" : "🤖 AI") : player;
+  const label = vsComputer ? (player === "X" ? "You" : "AI") : player;
 
   return (
     <div style={{
@@ -47,7 +47,7 @@ export function PlayerPanel({
       </div>
 
       <p style={{ color: isActive ? PLAYER_COLOR[player] : "#64748b", fontSize: 11, margin: "3px 0", fontWeight: 600 }}>
-        {label}{isAI && isActive && aiThinking && " 🤔"}
+        {label}{isAI && isActive && aiThinking && " ..."}
       </p>
 
       {/* Piece dots — shown as filled/empty; order hidden if hiddenQueue */}
@@ -75,8 +75,8 @@ export function PlayerPanel({
         animation: aboutToVanish && isActive ? "warn 1.2s infinite" : "none",
       }}>
         {hiddenQueue
-          ? (isActive ? "👁 vanish hidden" : "")
-          : (aboutToVanish && isActive ? "⚠ next move vanishes!" : `vanish on move ${limit}`)
+          ? (isActive ? "vanish hidden" : "")
+          : (aboutToVanish && isActive ? "next piece vanishes!" : `vanish on move ${limit}`)
         }
       </p>
 
@@ -105,7 +105,7 @@ export function PlayerPanel({
             transition: "all 0.2s",
           }}
         >
-          {powerUsed ? "⚡ used" : powerModeActive && isActive ? "⚡ select target" : "⚡ power"}
+          {powerUsed ? "used" : powerModeActive && isActive ? "select target" : "power"}
         </button>
       )}
     </div>

@@ -41,23 +41,23 @@ export const TAG_STYLE: Record<TagLabel, TagStyle> = {
 export const PRESETS: Preset[] = [
   { id: "classic", label: "Classic", desc: "Both vanish after 5 moves", limits: { X: 5, O: 5 }, tag: "Balanced" },
   { id: "tight", label: "Tight", desc: "Both vanish after 4 moves — chaotic!", limits: { X: 4, O: 4 }, tag: "Chaotic" },
-  { id: "asym", label: "Asymmetric", desc: "X gets 4, O gets 5 — second-player edge", limits: { X: 4, O: 5 }, tag: "Handicap" },
+  { id: "asym", label: "Asymmetric", desc: "X gets 4, O gets 5 — O has a slight edge", limits: { X: 4, O: 5 }, tag: "Handicap" },
   { id: "custom", label: "Custom", desc: "Set each player's limit yourself", limits: null, tag: "Advanced" },
 ];
 
 // ─── Difficulty ───────────────────────────────────────────────────────────────
 
 export const DIFFICULTIES: DifficultyOption[] = [
-  { id: "easy", label: "Easy", emoji: "😌", desc: "" },
-  { id: "medium", label: "Medium", emoji: "🤔", desc: "" },
-  { id: "hard", label: "Hard", emoji: "😈", desc: "" },
+  { id: "easy",   label: "Easy",   desc: "" },
+  { id: "medium", label: "Medium", desc: "" },
+  { id: "hard",   label: "Hard",   desc: "" },
 ];
 
 // ─── Opponent Options ─────────────────────────────────────────────────────────
 
 export const OPPONENT_OPTIONS: OpponentOption[] = [
   { id: "friend", icon: "👥", title: "Play vs Friend", desc: "Two players, same device", accent: "#67e8f9" },
-  { id: "computer", icon: "🤖", title: "Play vs Computer", desc: "Challenge our minimax AI", accent: "#a78bfa" },
+  { id: "computer", icon: "🤖", title: "Play vs Computer", desc: "Go up against the AI", accent: "#a78bfa" },
 ];
 
 // ─── Default Rule Twists ──────────────────────────────────────────────────────

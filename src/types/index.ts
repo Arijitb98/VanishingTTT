@@ -77,7 +77,6 @@ export interface Preset {
 export interface DifficultyOption {
   id:    Difficulty;
   label: string;
-  emoji: string;
   desc:  string;
 }
 
